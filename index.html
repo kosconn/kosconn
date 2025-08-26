@@ -34,8 +34,9 @@
 
     min-height:100vh; display:flex; flex-direction:column;
   }
-  /* Home also keeps the header offset (no overlay) */
+  /* Home keeps the header offset; we also drop the header border there (no white line) */
   body.is-home{ padding-top:68px; }
+  body.is-home header{ border-bottom:0; }
 
   main{ flex:1; }
 
@@ -135,8 +136,9 @@
     position:relative;
     overflow:hidden;
     padding: clamp(3rem, 7vw, 6rem) 0;
-    /* small extra gap under header */
-    margin-top:12px;
+
+    /* No extra gap under the header on home */
+    margin-top:0;
 
     background:
       linear-gradient(90deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.22) 34%,
@@ -420,7 +422,7 @@
               </div>
             </div>
             <div class="stack">
-              NetBox • Prometheus / Grafana • Syslog / SIEM • ZTP • Firewalls / Switches / Wi-Fi (vendor-neutral)
+              NetBox • Prometheus / Grafana • Syslog / SIEM • ZTP • Firewalls / Switches • Wi-Fi (vendor-neutral)
             </div>
           </article>
 
@@ -606,6 +608,7 @@
               <li>Cost-efficient without losing seniority.</li>
             </ul>
           </div>
+
           <div class="card">
             <span class="badge">How we organize</span>
             <h3 class="h2" style="margin:.3rem 0 .5rem">Small senior squads</h3>
@@ -666,7 +669,7 @@
       app.innerHTML = tpl ? tpl.innerHTML : '<h1>Not found</h1>';
       document.title = titles[id] || 'Kosconn';
 
-      // Keep the 'is-home' marker (used only for small styling hooks now)
+      // Mark home for header styling
       document.body.classList.toggle('is-home', id === 'page-home');
 
       // Highlight current nav
