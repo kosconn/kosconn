@@ -217,35 +217,52 @@
   }
   .svc .service-card h2{ margin:.25rem 0 .35rem; line-height:1.2; }
   .svc .service-card p.lead{ margin:0 0 .8rem; color:var(--muted); }
-  .svc .svc-columns{ display:grid; gap:12px 28px; grid-template-columns:repeat(2,minmax(0,1fr)); }
-  @media (max-width: 960px){ .svc .svc-columns{ grid-template-columns:1fr; } }
-  .svc .stack{ margin-top:.75rem; font-size:.95rem; color:#64748b }
-  .svc .callout{
-    border-radius:0; border-left:3px solid #2e90fa; background:linear-gradient(180deg,#ffffff, #f9fbff);
-  }
 
   /* NEW: Services grid = one card per row (so horizontal layout fits) */
   .svc .grid.grid-3.cards-flat{ grid-template-columns: 1fr; gap:16px; }
 
-  /* NEW: horizontal layout inside each Services card */
+  /* Horizontal layout inside each Services card */
   .svc .service-card{
     display:grid;
-    /* flexible left column so it fits on various widths */
     grid-template-columns: minmax(240px, 360px) 1fr;
     column-gap:28px;
     align-items:start;
     overflow:hidden;
   }
-  /* Outcomes/Deliverables column to the right */
+  /* Right column (Outcomes/Deliverables) */
   .svc .service-card .svc-columns{ grid-column: 2; }
+
+  /* Inline sentences for Outcomes & Deliverables (no bullets) */
+  .svc .svc-columns ul{
+    list-style:none;
+    margin:.3rem 0 0;
+    padding:0;
+    display:block;
+  }
+  .svc .svc-columns ul li{
+    display:inline;
+    line-height:1.65;
+  }
+  /* add a space between inline items so the periods read naturally */
+  .svc .svc-columns ul li+li::before{
+    content:" ";
+  }
+
   /* Tech stack spans full width at bottom */
   .svc .service-card .stack{
     grid-column: 1 / -1;
     margin-top:.85rem;
     padding-top:.6rem;
     border-top:1px solid var(--line);
+    color:#64748b;
+    font-size:.95rem;
   }
   .svc .service-card .badge{ margin-bottom:.35rem; }
+
+  /* Callout */
+  .svc .callout{
+    border-radius:0; border-left:3px solid #2e90fa; background:linear-gradient(180deg,#ffffff, #f9fbff);
+  }
 
   /* Responsive: back to vertical on small screens */
   @media (max-width: 960px){
