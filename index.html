@@ -134,10 +134,7 @@
     position:relative;
     overflow:hidden;
     padding: clamp(3rem, 7vw, 6rem) 0;
-
-    /* No extra gap under the header on home */
     margin-top:0;
-
     background:
       linear-gradient(90deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.22) 34%,
                             rgba(255,255,255,.08) 62%, rgba(255,255,255,0) 100%),
@@ -218,7 +215,7 @@
   .svc .cards-flat .card{
     border-radius:0; border-top:none; padding:22px 24px; box-shadow:0 6px 22px rgba(2,6,23,.06);
   }
-  .svc .service-card h2{ margin:.25rem 0 .35rem; }
+  .svc .service-card h2{ margin:.25rem 0 .35rem; line-height:1.2; }
   .svc .service-card p.lead{ margin:0 0 .8rem; color:var(--muted); }
   .svc .svc-columns{ display:grid; gap:12px 28px; grid-template-columns:repeat(2,minmax(0,1fr)); }
   @media (max-width: 960px){ .svc .svc-columns{ grid-template-columns:1fr; } }
@@ -227,16 +224,21 @@
     border-radius:0; border-left:3px solid #2e90fa; background:linear-gradient(180deg,#ffffff, #f9fbff);
   }
 
-  /* === NEW: horizontal layout inside each Services card === */
+  /* NEW: Services grid = one card per row (so horizontal layout fits) */
+  .svc .grid.grid-3.cards-flat{ grid-template-columns: 1fr; gap:16px; }
+
+  /* NEW: horizontal layout inside each Services card */
   .svc .service-card{
     display:grid;
-    grid-template-columns: 320px 1fr;   /* left column + right column */
+    /* flexible left column so it fits on various widths */
+    grid-template-columns: minmax(240px, 360px) 1fr;
     column-gap:28px;
     align-items:start;
+    overflow:hidden;
   }
-  /* put the Outcomes/Deliverables grid in the right column */
+  /* Outcomes/Deliverables column to the right */
   .svc .service-card .svc-columns{ grid-column: 2; }
-  /* let the tech stack span full width at the bottom */
+  /* Tech stack spans full width at bottom */
   .svc .service-card .stack{
     grid-column: 1 / -1;
     margin-top:.85rem;
@@ -244,10 +246,8 @@
     border-top:1px solid var(--line);
   }
   .svc .service-card .badge{ margin-bottom:.35rem; }
-  .svc .service-card h2{ margin:.1rem 0 .25rem; }
-  .svc .service-card p.lead{ margin:0 0 .2rem; color:var(--muted); }
 
-  /* Responsive: fall back to vertical on small screens */
+  /* Responsive: back to vertical on small screens */
   @media (max-width: 960px){
     .svc .service-card{ display:block; }
     .svc .service-card .stack{ grid-column:auto; border-top:none; padding-top:0; }
