@@ -28,10 +28,8 @@
     margin:0;
     font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
     background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;
-
     /* Keep space for the fixed header on ALL pages (incl. home) */
     padding-top:68px;
-
     min-height:100vh; display:flex; flex-direction:column;
   }
   /* Home keeps the header offset; we also drop the header border there (no white line) */
@@ -227,6 +225,32 @@
   .svc .stack{ margin-top:.75rem; font-size:.95rem; color:#64748b }
   .svc .callout{
     border-radius:0; border-left:3px solid #2e90fa; background:linear-gradient(180deg,#ffffff, #f9fbff);
+  }
+
+  /* === NEW: horizontal layout inside each Services card === */
+  .svc .service-card{
+    display:grid;
+    grid-template-columns: 320px 1fr;   /* left column + right column */
+    column-gap:28px;
+    align-items:start;
+  }
+  /* put the Outcomes/Deliverables grid in the right column */
+  .svc .service-card .svc-columns{ grid-column: 2; }
+  /* let the tech stack span full width at the bottom */
+  .svc .service-card .stack{
+    grid-column: 1 / -1;
+    margin-top:.85rem;
+    padding-top:.6rem;
+    border-top:1px solid var(--line);
+  }
+  .svc .service-card .badge{ margin-bottom:.35rem; }
+  .svc .service-card h2{ margin:.1rem 0 .25rem; }
+  .svc .service-card p.lead{ margin:0 0 .2rem; color:var(--muted); }
+
+  /* Responsive: fall back to vertical on small screens */
+  @media (max-width: 960px){
+    .svc .service-card{ display:block; }
+    .svc .service-card .stack{ grid-column:auto; border-top:none; padding-top:0; }
   }
   </style>
 </head>
