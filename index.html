@@ -125,8 +125,7 @@
     .badge.foundation{ background:rgba(255,255,255,.85); color:#1b74e4 }
   }
 
-  /* ======= SERVICES 2.0 (new design) ======= */
-  /* page hero */
+  /* ======= SERVICES 2.0 ======= */
   .svc2-hero{
     background:
       radial-gradient(1200px 600px at 10% -10%, rgba(130,86,255,.15), transparent 60%),
@@ -138,19 +137,10 @@
   .svc2-hero h1{ margin:0 0 .6rem }
   .svc2-hero p{ color:#475569; margin:0 }
 
-  /* layout: sticky left toc + content */
-  .svc2{
-    --tocw: 230px;
-    padding: 0 0 2.2rem;
-  }
-  .svc2 .wrap{
-    display:grid; grid-template-columns: var(--tocw) 1fr; gap:28px;
-  }
-  @media (max-width: 980px){
-    .svc2 .wrap{ grid-template-columns: 1fr; }
-  }
+  .svc2{ --tocw: 230px; padding: 0 0 2.2rem; }
+  .svc2 .wrap{ display:grid; grid-template-columns: var(--tocw) 1fr; gap:28px; }
+  @media (max-width: 980px){ .svc2 .wrap{ grid-template-columns: 1fr; } }
 
-  /* sticky toc */
   .svc2 .toc{
     position:sticky; top:86px; align-self:start; background:#fff; border:1px solid var(--line);
     border-radius:14px; padding:10px; box-shadow:0 8px 24px rgba(2,6,23,.05);
@@ -164,7 +154,6 @@
   .svc2 .toc a.active{ background:#f1f5ff; }
   .svc2 .toc a.active .dot{ background:#2e90fa; }
 
-  /* content panels */
   .svc2 .panel{
     background:#fff; border:1px solid var(--line); border-radius:16px;
     box-shadow:0 8px 28px rgba(2,6,23,.06); padding:22px 22px 18px; margin-bottom:16px;
@@ -176,7 +165,6 @@
   .svc2 .panel h2{ margin:.45rem 0 .55rem; line-height:1.2; }
   .svc2 .panel p.lead{ margin:0 0 .7rem; color:#475569; }
 
-  /* inline lists (Outcomes / Deliverables) */
   .svc2 .inline{
     background:linear-gradient(180deg,#ffffff, #fbfdff);
     border:1px dashed #e6ebf5; border-radius:12px; padding:12px 14px; margin:.35rem 0 .3rem;
@@ -190,7 +178,6 @@
     color:#64748b; font-size:.95rem;
   }
 
-  /* reassurance band */
   .svc2 .band{
     background:linear-gradient(180deg,#f9fbff,#ffffff);
     border:1px solid var(--line); border-radius:16px; padding:18px 22px; margin-top:8px;
@@ -201,7 +188,6 @@
   }
   .svc2 .pill .ok{ width:14px;height:14px;border-radius:4px;background:linear-gradient(135deg,#22c55e,#12b76a) }
 
-  /* FAQ */
   .faq{ margin-top:18px }
   .faq details{
     background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:8px 0;
@@ -211,7 +197,6 @@
   .faq summary::-webkit-details-marker{ display:none }
   .faq p{ margin:.7rem 0 0; color:#475569 }
 
-  /* CTA */
   .svc2-cta{
     display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
     background:linear-gradient(135deg,#2e90fa 0%,#8256ff 100%); color:#fff;
@@ -219,8 +204,6 @@
     margin-top:14px;
   }
   .svc2-cta .btn{ background:#fff; color:#0b1220; border-color:transparent; }
-
-  /* keep your older .svc styles intact (unused here) */
   </style>
 </head>
 <body>
@@ -334,7 +317,6 @@
 
     <section class="svc2">
       <div class="container wrap">
-        <!-- Sticky TOC -->
         <aside class="toc" aria-label="Services navigation">
           <h3>Explore</h3>
           <a href="#svc-product" data-toc><span class="dot"></span><span>Product (software)</span></a>
@@ -342,9 +324,7 @@
           <a href="#svc-cloud" data-toc><span class="dot"></span><span>Cloud &amp; FinOps</span></a>
         </aside>
 
-        <!-- Content -->
         <div>
-          <!-- Product -->
           <article id="svc-product" class="panel" data-section>
             <span class="kicker">Coding &amp; Product</span>
             <h2>Ship useful software</h2>
@@ -372,7 +352,6 @@
             </div>
           </article>
 
-          <!-- Network -->
           <article id="svc-network" class="panel" data-section>
             <span class="kicker">Network Foundation</span>
             <h2>Keep the lights on</h2>
@@ -407,7 +386,6 @@
             </div>
           </article>
 
-          <!-- Cloud -->
           <article id="svc-cloud" class="panel" data-section>
             <span class="kicker">Cloud &amp; FinOps</span>
             <h2>Safe, efficient platform</h2>
@@ -572,6 +550,44 @@
     </section>
   </template>
 
+  <!-- ===== Who we are (RESTORED) ===== -->
+  <template id="page-about">
+    <section class="section">
+      <div class="container">
+        <h1 class="h1">Who We Are</h1>
+        <p class="lead">Near-shore senior talent with product, network and cloud experience.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid grid-2" style="margin-top:1rem">
+          <div class="card">
+            <span class="badge">Kosovo advantage</span>
+            <h3 class="h2" style="margin:.3rem 0 .5rem">Close, capable, cost-efficient</h3>
+            <ul>
+              <li>Young, tech-savvy, English-speaking talent; cultural proximity to EU.</li>
+              <li>Modern stacks and delivery practices from day one.</li>
+              <li>EU timezone overlap for demos and decisions.</li>
+              <li>Cost-efficient without losing seniority.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="badge">How we organize</span>
+            <h3 class="h2" style="margin:.3rem 0 .5rem">Small senior squads</h3>
+            <ul>
+              <li>Delivery manager as your single point of contact.</li>
+              <li>Weekly demos, transparent backlogs and ADRs.</li>
+              <li>Security, testing and docs by default.</li>
+              <li>Capacity you can scale up or pause.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </template>
+
   <!-- ===== Contact ===== -->
   <template id="page-contact">
     <section class="section">
@@ -628,7 +644,6 @@
       window.scrollTo(0,0);
       const y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
 
-      // Services-only JS (scroll spy + offset scrolling)
       if (id === 'page-services') initServices();
     }
 
@@ -678,7 +693,7 @@
         });
       });
 
-      // Scroll spy: highlight active TOC link
+      // Scroll spy
       const tocLinks = [...document.querySelectorAll('[data-toc]')];
       const map = new Map(tocLinks.map(a=>[a.getAttribute('href').slice(1), a]));
       const obs = new IntersectionObserver((entries)=>{
@@ -695,7 +710,6 @@
 
       document.querySelectorAll('[data-section]').forEach(s=>obs.observe(s));
 
-      // Activate initial hash if present
       const h = location.hash.replace('#','');
       if (h && map.get(h)) map.get(h).classList.add('active'); else tocLinks[0]?.classList.add('active');
     }
