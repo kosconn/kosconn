@@ -148,94 +148,94 @@
     .badge.foundation{ background:rgba(255,255,255,.85); color:#1b74e4 }
   }
 
-  /* ===== Home square cards (unchanged) ===== */
-  .flat-cards .card{
-    border-radius: 0; border-top: 1px solid var(--line); box-shadow: var(--shadow);
-  }
-  .flat-cards .card.accent-core,
-  .flat-cards .card.accent-foundation,
-  .flat-cards .card.accent-platform{
-    border-top: 1px solid var(--line) !important;
-  }
-
   /* ==========================================================
-     SERVICES — band styled like itm8 section
+     SERVICES
      ========================================================== */
-  .svc-head .lead{ max-width: 880px; }
 
-  /* Band wrapper */
+  /* Services heading — now supports photo background */
+  .svc-head{
+    position:relative;
+    padding: clamp(2.8rem, 6vw, 5rem) 0;
+    overflow:hidden;
+  }
+  .svc-head.has-bg::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.92) 46%, rgba(255,255,255,.95) 100%),
+      url("/assets/services-hero.jpg");
+    background-size:cover; background-position:center;
+  }
+  .svc-head .container{ position:relative; z-index:1; }
+
+  /* Band wrapper (itm8-like section with left text + cards) */
   .svc-band{
-    background: #eef3f8; /* soft neutral like the reference */
-    border-top: 1px solid #e8edf5;
-    border-bottom: 1px solid #e8edf5;
+    background:#eef3f8;
+    border-top:1px solid #e8edf5;
+    border-bottom:1px solid #e8edf5;
   }
-  /* Wider container only for this band */
-  .svc-band .container{
-    max-width: 1600px;   /* wider than default */
-  }
+  .svc-band .container{ max-width:1600px; }
   .svc-band .wrap{
     display:grid;
-    grid-template-columns: 1.05fr 3fr; /* left text | right cards */
-    gap: 28px;
+    grid-template-columns:1.05fr 3fr;
+    gap:28px;
     align-items:start;
   }
-  @media (max-width:1160px){
-    .svc-band .wrap{ grid-template-columns: 1fr; }
-  }
+  @media (max-width:1160px){ .svc-band .wrap{ grid-template-columns:1fr; } }
 
   /* Left intro */
-  .svc-intro{
-    padding: 24px 8px 12px 8px;
-  }
-  .svc-intro h2{
-    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
-    line-height: 1.15;
-    margin: 0 0 .75rem;
-  }
-  .svc-intro p{ color:#556581; max-width: 560px; }
+  .svc-intro{ padding:24px 8px 12px 8px; }
+  .svc-intro h2{ font-size:clamp(1.6rem,3.2vw,2.4rem); line-height:1.15; margin:0 0 .75rem; }
+  .svc-intro p{ color:#556581; max-width:560px; }
 
-  /* Right cards grid */
+  /* Cards grid */
   .svc-cards{
-    display:grid;
-    gap: 22px;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display:grid; gap:22px;
+    grid-template-columns:repeat(3,minmax(0,1fr));
     align-items:stretch;
   }
-  @media (max-width:1159px){
-    .svc-cards{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width:860px){
-    .svc-cards{ grid-template-columns: 1fr; }
-  }
+  @media (max-width:1159px){ .svc-cards{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:860px){ .svc-cards{ grid-template-columns:1fr; } }
 
-  /* Card look */
+  /* Card with gradient accent/background */
   .svc-card{
+    position:relative; overflow:hidden;
+    border:1px solid var(--line); border-radius:18px;
+    box-shadow:0 6px 22px rgba(2,6,23,.06);
+    padding:22px 22px 16px;
+    display:flex; flex-direction:column; gap:.6rem; min-height:220px;
     background:#fff;
-    border:1px solid var(--line);
-    border-radius: 18px;
-    box-shadow: 0 6px 22px rgba(2,6,23,.06);
-    padding: 22px 22px 16px;
-    display:flex; flex-direction:column; gap:.6rem;
-    min-height: 220px;
   }
-  .svc-card h3{
-    margin:.1rem 0 .2rem;
-    font-size: clamp(1.05rem, 2vw, 1.25rem);
-  }
-  .svc-card p{
-    color:#475569;
-    margin:0 0 .6rem;
-  }
-  .svc-card .cta{
-    margin-top:auto;
-    font-weight:700;
-  }
+  .svc-card h3{ margin:.1rem 0 .2rem; font-size:clamp(1.05rem,2vw,1.25rem); }
+  .svc-card p{ color:#475569; margin:0 0 .6rem; }
+  .svc-card .cta{ margin-top:auto; font-weight:700; }
   .svc-card .cta:hover{ text-decoration:underline; }
 
-  /* Small helper for spacing after band */
-  .svc-after{ padding-top: 2rem; }
+  /* Gradient top bar */
+  .svc-card::before{
+    content:""; position:absolute; left:0; right:0; top:0; height:6px;
+    border-radius:18px 18px 0 0; background:linear-gradient(90deg,#2e90fa,#8256ff);
+  }
 
-  /* ===== Callout kept (unchanged style) ===== */
+  /* Per-card gentle gradient backgrounds */
+  .svc-card.core{
+    background:linear-gradient(180deg, rgba(46,144,250,.08), rgba(255,255,255,.95) 45%), #fff;
+  }
+  .svc-card.core::before{ background:linear-gradient(90deg,#2e90fa,#7c3aed); }
+
+  .svc-card.net{
+    background:linear-gradient(180deg, rgba(18,183,106,.08), rgba(255,255,255,.96) 45%), #fff;
+  }
+  .svc-card.net::before{ background:linear-gradient(90deg,#12b76a,#2e90fa); }
+
+  .svc-card.cloud{
+    background:linear-gradient(180deg, rgba(130,86,255,.08), rgba(255,255,255,.96) 45%), #fff;
+  }
+  .svc-card.cloud::before{ background:linear-gradient(90deg,#8256ff,#f43f5e); }
+
+  .svc-after{ padding-top:2rem; }
+
+  /* ===== Callout ===== */
   .svc .callout{
     border-radius:0; border-left:3px solid #2e90fa; background:linear-gradient(180deg,#ffffff, #f9fbff);
   }
@@ -295,10 +295,7 @@
   <!-- ===== Page templates ===== -->
   <template id="page-home">
     <section class="hero">
-      <!-- Mobile-only background video -->
-      <video class="hero-video"
-             autoplay muted playsinline loop preload="metadata"
-             poster="/assets/hero-mobile-poster.jpg">
+      <video class="hero-video" autoplay muted playsinline loop preload="metadata" poster="/assets/hero-mobile-poster.jpg">
         <source src="/assets/hero-mobile.mp4" type="video/mp4" />
         <source src="/assets/hero-mobile.webm" type="video/webm" />
       </video>
@@ -318,7 +315,6 @@
       </div>
     </section>
 
-    <!-- Value proposition band -->
     <section class="section value-prop">
       <div class="container">
         <h2>Get more from your IT budget with a near-shore team that ships software on a reliable network and cloud.</h2>
@@ -329,7 +325,6 @@
       </div>
     </section>
 
-    <!-- Home cards -->
     <section class="section flat-cards">
       <div class="container">
         <div class="grid grid-3">
@@ -355,7 +350,8 @@
 
   <!-- ===== Services ===== -->
   <template id="page-services">
-    <section class="section svc-head">
+    <!-- Services heading with photo -->
+    <section class="section svc-head has-bg">
       <div class="container">
         <h1 class="h1">Services</h1>
         <p class="lead">
@@ -366,11 +362,10 @@
       </div>
     </section>
 
-    <!-- Band styled like itm8 with left text + 3 cards -->
+    <!-- itm8-like band with left text + 3 gradient cards -->
     <section class="section svc-band">
       <div class="container">
         <div class="wrap">
-          <!-- Left column -->
           <div class="svc-intro">
             <h2>Get one step ahead of everyone else</h2>
             <p>
@@ -379,9 +374,8 @@
             </p>
           </div>
 
-          <!-- Right column: cards -->
           <div class="svc-cards">
-            <article class="svc-card">
+            <article class="svc-card core">
               <h3>Coding &amp; Product</h3>
               <p>
                 Step into the future with our flexible delivery that adapts to your business’ unique needs.
@@ -390,7 +384,7 @@
               <a class="cta" href="/services" data-nav="/services">See more</a>
             </article>
 
-            <article class="svc-card">
+            <article class="svc-card net">
               <h3>Network Foundation</h3>
               <p>
                 Strong, observable networks that scale: segmentation, monitoring and security by design—so your apps run
@@ -399,7 +393,7 @@
               <a class="cta" href="/services" data-nav="/services">See more</a>
             </article>
 
-            <article class="svc-card">
+            <article class="svc-card cloud">
               <h3>Cloud &amp; FinOps</h3>
               <p>
                 Combine guardrails, automation and cost visibility. We enable fast, compliant cloud adoption—without
@@ -414,7 +408,6 @@
 
     <section class="section svc-after svc">
       <div class="container">
-        <!-- Optional callout kept -->
         <article class="card callout">
           <h3 class="h2" style="margin:.2rem 0 .4rem">Why outsource these with Kosconn?</h3>
           <ul class="lead" style="margin:0">
@@ -666,9 +659,7 @@
       toggleBtn.addEventListener('click', ()=>{
         if (navLinks.classList.contains('open')) closeMenu(); else openMenu();
       });
-      // Close on ESC
       window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeMenu(); });
-      // Close when clicking a nav link
       navLinks.addEventListener('click', (e)=>{ if (e.target.tagName==='A') closeMenu(); });
     }
 
