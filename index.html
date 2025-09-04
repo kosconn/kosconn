@@ -16,6 +16,7 @@
     --ink:#0b1220; --muted:#475569; --bg:#f6f9ff; --panel:#fff; --line:#e6ebf5;
     --sky:#2e90fa; --violet:#8256ff; --green:#12b76a; --shadow:0 8px 30px rgba(2,6,23,.08);
     --maxw:1180px;
+    --radius:16px;
 
     /* hero text tokens */
     --hero-text-desktop:#0b1220;
@@ -33,7 +34,6 @@
   }
   body.is-home{ padding-top:68px; }
   body.is-home header{ border-bottom:0; }
-
   main{ flex:1; }
 
   a{color:var(--sky);text-decoration:none} a:hover{opacity:.9}
@@ -46,8 +46,13 @@
   .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
   .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
   @media (max-width:960px){.grid-2,.grid-3{grid-template-columns:1fr}}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;
-        box-shadow:0 1px 1px rgba(2,8,23,.03);padding:18px}
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:0 1px 1px rgba(2,8,23,.03);
+    padding:18px;
+  }
   .badge{display:inline-block;font-size:.75rem;font-weight:700;padding:.25rem .6rem;border-radius:999px;background:#eef2ff;color:#4f46e5}
   .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1rem;border-radius:999px;font-weight:700;border:1px solid var(--line);background:#fff}
   .btn.primary{background:#0b1220;color:#fff;border-color:transparent}
@@ -77,11 +82,9 @@
   }
   .nav-toggle::before{ transform:translateY(-6px); }
   .nav-toggle::after{ transform:translateY(6px); }
-
   @media (max-width:860px){
     .nav-links{ display:none; }
     .nav-toggle{ display:flex; }
-
     .nav-links.open{
       display:flex; flex-direction:column; gap:.35rem;
       position:fixed; left:0; right:0; top:68px; padding:14px 20px 18px;
@@ -91,9 +94,7 @@
       z-index:60;
     }
     .nav-links.open a{ color:#0b1220 !important; text-shadow:none; }
-    .nav-links.open a:hover,.nav-links.open a.active{
-      color:#0b1220; background:rgba(2,6,23,.06);
-    }
+    .nav-links.open a:hover,.nav-links.open a.active{ color:#0b1220; background:rgba(2,6,23,.06); }
     .nav-links .nav-cta{ margin-top:.35rem; }
   }
 
@@ -113,7 +114,7 @@
     .nav{height:60px}
   }
 
-  /* ===== Color accents (home cards) ===== */
+  /* ===== Color accents ===== */
   .text-gradient{
     background: linear-gradient(135deg,#2e90fa 0%,#8256ff 55%,#f43f5e 100%);
     -webkit-background-clip:text; background-clip:text; color:transparent;
@@ -121,34 +122,20 @@
   .badge.core{ background:#e8fff3; color:#0f9d5c; }
   .badge.foundation{ background:#e7f1ff; color:#1b74e4; }
   .badge.platform{ background:#efe9ff; color:#6e38ff; }
-  .card.accent-core{ border-top:4px solid #12b76a; }
-  .card.accent-foundation{ border-top:4px solid #2e90fa; }
-  .card.accent-platform{ border-top:4px solid #8256ff; }
 
   /* ===== Hero (desktop image; mobile video) ===== */
   .hero{
-    position:relative;
-    overflow:hidden;
-    padding: clamp(3rem, 7vw, 6rem) 0;
-    margin-top:0;
+    position:relative; overflow:hidden; padding: clamp(3rem, 7vw, 6rem) 0; margin-top:0;
     background:
-      linear-gradient(90deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.22) 34%,
-                            rgba(255,255,255,.08) 62%, rgba(255,255,255,0) 100%),
+      linear-gradient(90deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.22) 34%, rgba(255,255,255,.08) 62%, rgba(255,255,255,0) 100%),
       url('/assets/hero.jpg');
-    background-size: cover;
-    background-position: center right;
-    background-repeat: no-repeat;
+    background-size: cover; background-position: center right; background-repeat:no-repeat;
     min-height: clamp(520px, 72vh, 860px);
   }
   .hero .container{ position: relative; z-index: 2; }
   .hero-copy{ max-width: 820px; }
   .hero .h1, .hero p{ color: var(--hero-text-desktop); }
-
-  .hero-video{
-    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
-    display:none; z-index:0; pointer-events:none;
-  }
-
+  .hero-video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:none; z-index:0; pointer-events:none; }
   @media (max-width:700px){
     .hero{ background:none; min-height:480px; }
     .hero-video{ display:block; filter:brightness(1.08) contrast(1.04) saturate(1.05); }
@@ -161,91 +148,96 @@
     .badge.foundation{ background:rgba(255,255,255,.85); color:#1b74e4 }
   }
 
-  /* ===== Home: value band ===== */
-  .features-wrap{ max-width: var(--maxw); margin: 0 auto; }
-  .section.compact{ padding: 2rem 0; }
-  .grid-3{ gap: 1.25rem; }
-  @media (max-width: 960px){ .grid-3{ gap: 1rem; } }
-
-  .glass-card{
-    width: 100%; max-width: none; padding: 22px 28px; border-radius: 16px;
-    background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35);
-    backdrop-filter: blur(10px) saturate(120%); box-shadow: 0 10px 30px rgba(2,6,23,.15);
+  /* ===== Home square cards (unchanged) ===== */
+  .flat-cards .card{
+    border-radius: 0; border-top: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  .flat-cards .card.accent-core,
+  .flat-cards .card.accent-foundation,
+  .flat-cards .card.accent-platform{
+    border-top: 1px solid var(--line) !important;
   }
 
-  /* ===== Services page: original detailed cards ===== */
-  .svc .cards-flat .card{
-    border-radius:0; border-top:none; padding:22px 24px; box-shadow:0 6px 22px rgba(2,6,23,.06);
-  }
-  .svc .service-card h2{ margin:.25rem 0 .35rem; line-height:1.2; }
-  .svc .service-card p.lead{ margin:0 0 .8rem; color:var(--muted); }
-  .svc .svc-columns{ display:grid; gap:12px 28px; grid-template-columns:repeat(2,minmax(0,1fr)); }
-  @media (max-width: 960px){ .svc .svc-columns{ grid-template-columns:1fr; } }
-  .svc .stack{ margin-top:.75rem; font-size:.95rem; color:#64748b }
-  .svc .callout{
-    border-radius:0; border-left:3px solid #2e90fa; background:linear-gradient(180deg,#ffffff, #f9fbff);
-  }
-  .svc .grid.grid-3.cards-flat{ grid-template-columns: 1fr; gap:16px; }
-  .svc .service-card{ display:grid; grid-template-columns:minmax(240px,360px) 1fr; column-gap:28px; align-items:start; overflow:hidden; }
-  .svc .service-card .svc-columns{ grid-column: 2; }
-  .svc .service-card .stack{ grid-column: 1 / -1; margin-top:.85rem; padding-top:.6rem; border-top:1px solid var(--line); }
-  .svc .service-card .badge{ margin-bottom:.35rem; }
-  @media (max-width: 960px){
-    .svc .service-card{ display:block; }
-    .svc .service-card .stack{ grid-column:auto; border-top:none; padding-top:0; }
-  }
+  /* ==========================================================
+     SERVICES — band styled like itm8 section
+     ========================================================== */
+  .svc-head .lead{ max-width: 880px; }
 
-  /* ===== NEW: ITM8-like Services band (intro + wide cards) ===== */
+  /* Band wrapper */
   .svc-band{
-    background:#eef2f6; /* soft grey like reference */
-    border-top:1px solid var(--line);
-    border-bottom:1px solid var(--line);
-    padding:48px 0 56px;
+    background: #eef3f8; /* soft neutral like the reference */
+    border-top: 1px solid #e8edf5;
+    border-bottom: 1px solid #e8edf5;
   }
-  /* wider than default container, but only here */
-  .svc-band .container{ max-width:1360px; }
-
+  /* Wider container only for this band */
+  .svc-band .container{
+    max-width: 1600px;   /* wider than default */
+  }
   .svc-band .wrap{
     display:grid;
-    grid-template-columns: 1.05fr 2.2fr; /* wider area for cards */
-    gap:28px;
+    grid-template-columns: 1.05fr 3fr; /* left text | right cards */
+    gap: 28px;
     align-items:start;
   }
-  .svc-intro h3{
-    font-size: clamp(1.6rem, 3.4vw, 2.4rem);
-    line-height:1.1;
-    margin:.25rem 0 .8rem;
+  @media (max-width:1160px){
+    .svc-band .wrap{ grid-template-columns: 1fr; }
   }
-  .svc-intro p{ color:var(--muted); max-width:46ch; }
 
+  /* Left intro */
+  .svc-intro{
+    padding: 24px 8px 12px 8px;
+  }
+  .svc-intro h2{
+    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+    line-height: 1.15;
+    margin: 0 0 .75rem;
+  }
+  .svc-intro p{ color:#556581; max-width: 560px; }
+
+  /* Right cards grid */
   .svc-cards{
     display:grid;
-    gap:20px;
-    /* Make them rectangular. If three don't fit comfortably they'll wrap into two with bigger width */
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 22px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items:stretch;
   }
+  @media (max-width:1159px){
+    .svc-cards{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width:860px){
+    .svc-cards{ grid-template-columns: 1fr; }
+  }
+
+  /* Card look */
   .svc-card{
     background:#fff;
     border:1px solid var(--line);
-    border-radius:16px;
-    box-shadow:0 8px 22px rgba(2,6,23,.06);
-    padding:22px;
-    display:flex; flex-direction:column; justify-content:flex-start;
-    min-height:280px; /* rectangle feel */
+    border-radius: 18px;
+    box-shadow: 0 6px 22px rgba(2,6,23,.06);
+    padding: 22px 22px 16px;
+    display:flex; flex-direction:column; gap:.6rem;
+    min-height: 220px;
   }
-  .svc-card h4{ margin:0 0 .35rem; font-size:1.05rem; }
-  .svc-card p{ margin:.15rem 0 0; color:var(--muted); }
-  .svc-card .see{
-    margin-top:auto; font-weight:800; display:inline-block; padding-top:.6rem;
+  .svc-card h3{
+    margin:.1rem 0 .2rem;
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
   }
+  .svc-card p{
+    color:#475569;
+    margin:0 0 .6rem;
+  }
+  .svc-card .cta{
+    margin-top:auto;
+    font-weight:700;
+  }
+  .svc-card .cta:hover{ text-decoration:underline; }
 
-  /* Mobile: stack vertically, square-ish feel, no horizontal scroll */
-  @media (max-width: 860px){
-    .svc-band{ padding:36px 0 44px; }
-    .svc-band .wrap{ grid-template-columns: 1fr; gap:18px; }
-    .svc-intro p{ max-width:none; }
-    .svc-cards{ grid-template-columns: 1fr; }
-    .svc-card{ min-height:260px; }
+  /* Small helper for spacing after band */
+  .svc-after{ padding-top: 2rem; }
+
+  /* ===== Callout kept (unchanged style) ===== */
+  .svc .callout{
+    border-radius:0; border-left:3px solid #2e90fa; background:linear-gradient(180deg,#ffffff, #f9fbff);
   }
   </style>
 </head>
@@ -303,7 +295,10 @@
   <!-- ===== Page templates ===== -->
   <template id="page-home">
     <section class="hero">
-      <video class="hero-video" autoplay muted playsinline loop preload="metadata" poster="/assets/hero-mobile-poster.jpg">
+      <!-- Mobile-only background video -->
+      <video class="hero-video"
+             autoplay muted playsinline loop preload="metadata"
+             poster="/assets/hero-mobile-poster.jpg">
         <source src="/assets/hero-mobile.mp4" type="video/mp4" />
         <source src="/assets/hero-mobile.webm" type="video/webm" />
       </video>
@@ -323,6 +318,7 @@
       </div>
     </section>
 
+    <!-- Value proposition band -->
     <section class="section value-prop">
       <div class="container">
         <h2>Get more from your IT budget with a near-shore team that ships software on a reliable network and cloud.</h2>
@@ -333,6 +329,7 @@
       </div>
     </section>
 
+    <!-- Home cards -->
     <section class="section flat-cards">
       <div class="container">
         <div class="grid grid-3">
@@ -358,10 +355,10 @@
 
   <!-- ===== Services ===== -->
   <template id="page-services">
-    <section class="section">
+    <section class="section svc-head">
       <div class="container">
         <h1 class="h1">Services</h1>
-        <p class="lead" style="max-width:880px">
+        <p class="lead">
           Three tracks work together so you can move with confidence:
           <strong>Product (software)</strong>, <strong>Network (foundation)</strong>, and
           <strong>Cloud &amp; FinOps</strong>. Delivered by a small senior squad with weekly demos, docs and runbooks.
@@ -369,122 +366,64 @@
       </div>
     </section>
 
-    <!-- ITM8-like band: intro + 3 chunkier cards -->
-    <section class="svc-band">
+    <!-- Band styled like itm8 with left text + 3 cards -->
+    <section class="section svc-band">
       <div class="container">
         <div class="wrap">
+          <!-- Left column -->
           <div class="svc-intro">
-            <h3>Get one step ahead of everyone else</h3>
+            <h2>Get one step ahead of everyone else</h2>
             <p>
-              Whatever solution you choose, our goal is to strengthen your organisation’s IT foundation
-              and ensure you’re always one step ahead in an ever-changing digital world.
+              Whatever solution you choose, our goal is to strengthen your organisation’s IT foundation and
+              ensure you’re always one step ahead in an ever-changing digital world.
             </p>
           </div>
 
+          <!-- Right column: cards -->
           <div class="svc-cards">
             <article class="svc-card">
-              <h4>Coding &amp; Product</h4>
+              <h3>Coding &amp; Product</h3>
               <p>
                 Step into the future with our flexible delivery that adapts to your business’ unique needs.
                 Features every week, clean code and zero-drama releases.
               </p>
-              <a class="see" href="/services" data-nav="/services">See more</a>
+              <a class="cta" href="/services" data-nav="/services">See more</a>
             </article>
 
             <article class="svc-card">
-              <h4>Network Foundation</h4>
+              <h3>Network Foundation</h3>
               <p>
                 Strong, observable networks that scale: segmentation, monitoring and security by design—so your apps run
                 smoothly and safely.
               </p>
-              <a class="see" href="/services" data-nav="/services">See more</a>
+              <a class="cta" href="/services" data-nav="/services">See more</a>
             </article>
 
             <article class="svc-card">
-              <h4>Cloud &amp; FinOps</h4>
+              <h3>Cloud &amp; FinOps</h3>
               <p>
-                Combine guardrails, automation and cost visibility. We enable fast, compliant cloud adoption—without slowing teams down.
+                Combine guardrails, automation and cost visibility. We enable fast, compliant cloud adoption—without
+                slowing teams down.
               </p>
-              <a class="see" href="/services" data-nav="/services">See more</a>
+              <a class="cta" href="/services" data-nav="/services">See more</a>
             </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Your detailed service cards (kept as before) -->
-    <section class="section svc">
+    <section class="section svc-after svc">
       <div class="container">
-        <div class="grid grid-3 cards-flat">
-          <article class="card service-card">
-            <span class="badge">Coding &amp; Product</span>
-            <h2>Ship useful software</h2>
-            <p class="lead">Features every week, maintainable code, and zero-drama releases.</p>
-            <div class="svc-columns">
-              <div>
-                <h3 class="h2" style="font-size:1.05rem;margin:.2rem 0 .4rem">Outcomes</h3>
-                <p>Predictable roadmap; visible backlog with priorities. Stable builds with automated tests and CI/CD. Design system & reusable components for speed. APIs with clear contracts (REST/GraphQL) and docs. Measured quality (lint, coverage, performance budgets).</p>
-              </div>
-              <div>
-                <h3 class="h2" style="font-size:1.05rem;margin:.2rem 0 .4rem">Deliverables</h3>
-                <p>Sprint plan, demo notes, and risk register weekly. ADR &amp; architecture notes for key decisions. Test suites (unit/e2e), pipelines, environments. Runbooks for deploy, rollback, and incidents. Onboarding guide so you can own it anytime.</p>
-              </div>
-            </div>
-            <div class="stack">
-              React / Next.js • Vue • .NET / Node.js • PostgreSQL • REST / GraphQL • Playwright • Docker • GitHub Actions • CI/CD
-            </div>
-          </article>
-
-          <article class="card service-card">
-            <span class="badge">Network Foundation</span>
-            <h2>Keep the lights on</h2>
-            <p class="lead">A reliable, observable network: segmented, monitored, and documented.</p>
-            <div class="svc-columns">
-              <div>
-                <h3 class="h2" style="font-size:1.05rem;margin:.2rem 0 .4rem">Outcomes</h3>
-                <p>Segmentation, QoS and Wi-Fi planning that scales. Central monitoring, logs and actionable alerts. Security by design with least-privilege defaults. Transparent KPIs for uptime, latency and SLOs. Change control with tested, auditable workflows.</p>
-              </div>
-              <div>
-                <h3 class="h2" style="font-size:1.05rem;margin:.2rem 0 .4rem">Deliverables</h3>
-                <p>Network baseline + diagrams + IP strategy. Device inventory (source-of-truth) and ZTP setup. Monitoring/alerting rules, dashboards and runbooks. Backup/restore procedures for critical gear. Handover checklist and training session.</p>
-              </div>
-            </div>
-            <div class="stack">
-              NetBox • Prometheus / Grafana • Syslog / SIEM • ZTP • Firewalls / Switches • Wi-Fi (vendor-neutral)
-            </div>
-          </article>
-
-          <article class="card service-card">
-            <span class="badge">Cloud &amp; FinOps</span>
-            <h2>Safe, efficient platform</h2>
-            <p class="lead">Guardrails, automation, and cost visibility—without slowing teams down.</p>
-            <div class="svc-columns">
-              <div>
-                <h3 class="h2" style="font-size:1.05rem;margin:.2rem 0 .4rem">Outcomes</h3>
-                <p>Secure landing zone with identity, policy and logging. Pipelines for infra + app deploys (repeatable IaC). Budgets, alerts and reports for real cost control. Backups + recovery objectives with testable drills. Clear ownership model and documented SRE routines.</p>
-              </div>
-              <div>
-                <h3 class="h2" style="font-size:1.05rem;margin:.2rem 0 .4rem">Deliverables</h3>
-                <p>Terraform modules and environments (dev/test/prod). GitHub Actions pipelines with policy checks. Guardrails: IAM, tagging, networking, encryption. Budgets, cost dashboards and savings plan (rightsizing). Backup/restore runbooks and incident simulation.</p>
-              </div>
-            </div>
-            <div class="stack">
-              Azure / AWS • Terraform • GitHub Actions • Budgets &amp; Alerts • Backup / DR • Observability
-            </div>
-          </article>
-        </div>
-
-        <div class="cards-flat" style="margin-top:1.25rem">
-          <article class="card callout">
-            <h3 class="h2" style="margin:.2rem 0 .4rem">Why outsource these with Kosconn?</h3>
-            <ul class="lead" style="margin:0">
-              <li><strong>Small senior squad</strong> = fewer hand-offs, faster impact.</li>
-              <li><strong>Near-shore</strong> rates and same-timezone collaboration.</li>
-              <li><strong>Measurable delivery</strong>: weekly demos, visible KPIs, docs.</li>
-              <li><strong>Ownership transfer</strong>: runbooks and training so you can run it.</li>
-            </ul>
-          </article>
-        </div>
+        <!-- Optional callout kept -->
+        <article class="card callout">
+          <h3 class="h2" style="margin:.2rem 0 .4rem">Why outsource these with Kosconn?</h3>
+          <ul class="lead" style="margin:0">
+            <li><strong>Small senior squad</strong> = fewer hand-offs, faster impact.</li>
+            <li><strong>Near-shore</strong> rates and same-timezone collaboration.</li>
+            <li><strong>Measurable delivery</strong>: weekly demos, visible KPIs, docs.</li>
+            <li><strong>Ownership transfer</strong>: runbooks and training so you can run it.</li>
+          </ul>
+        </article>
       </div>
     </section>
   </template>
@@ -683,13 +622,16 @@
       app.innerHTML = tpl ? tpl.innerHTML : '<h1>Not found</h1>';
       document.title = titles[id] || 'Kosconn';
 
+      // Mark home for header styling
       document.body.classList.toggle('is-home', id === 'page-home');
 
+      // Highlight current nav
       document.querySelectorAll('.nav-links a').forEach(a=>{
         const u = new URL(a.href, location.origin);
         a.classList.toggle('active', routes[u.pathname] === id);
       });
 
+      // close mobile menu on route change
       closeMenu();
 
       window.scrollTo(0,0);
@@ -724,7 +666,9 @@
       toggleBtn.addEventListener('click', ()=>{
         if (navLinks.classList.contains('open')) closeMenu(); else openMenu();
       });
+      // Close on ESC
       window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeMenu(); });
+      // Close when clicking a nav link
       navLinks.addEventListener('click', (e)=>{ if (e.target.tagName==='A') closeMenu(); });
     }
 
