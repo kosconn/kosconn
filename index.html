@@ -28,7 +28,7 @@
     margin:0;
     font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
     background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;
-    padding-top:68px;
+    padding-top:68px;              /* keep space for fixed header on all pages */
     min-height:100vh; display:flex; flex-direction:column;
   }
   body.is-home{ padding-top:68px; }
@@ -113,7 +113,7 @@
     .nav{height:60px}
   }
 
-  /* ===== Color accents ===== */
+  /* ===== Color accents (home cards) ===== */
   .text-gradient{
     background: linear-gradient(135deg,#2e90fa 0%,#8256ff 55%,#f43f5e 100%);
     -webkit-background-clip:text; background-clip:text; color:transparent;
@@ -121,8 +121,11 @@
   .badge.core{ background:#e8fff3; color:#0f9d5c; }
   .badge.foundation{ background:#e7f1ff; color:#1b74e4; }
   .badge.platform{ background:#efe9ff; color:#6e38ff; }
+  .card.accent-core{ border-top:4px solid #12b76a; }
+  .card.accent-foundation{ border-top:4px solid #2e90fa; }
+  .card.accent-platform{ border-top:4px solid #8256ff; }
 
-  /* ===== Homepage hero ===== */
+  /* ===== Hero (desktop image; mobile video) ===== */
   .hero{
     position:relative;
     overflow:hidden;
@@ -141,7 +144,6 @@
   .hero-copy{ max-width: 820px; }
   .hero .h1, .hero p{ color: var(--hero-text-desktop); }
 
-  /* Mobile hero video */
   .hero-video{
     position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
     display:none; z-index:0; pointer-events:none;
@@ -165,62 +167,47 @@
     .badge.foundation{ background:rgba(255,255,255,.85); color:#1b74e4 }
   }
 
-  /* ===== Services page ===== */
-
-  /* Full-bleed services banner – uses the SAME overlay recipe as the homepage hero */
-  .svc-hero{
+  /* ===== Services hero (exactly like home hero, full-bleed) ===== */
+  .services-hero{
     position:relative;
+    left:50%; right:50%;
+    margin-left:-50vw; margin-right:-50vw; width:100vw;
     overflow:hidden;
-    padding: clamp(2.2rem, 6vw, 3.5rem) 0;
+    padding: clamp(3rem, 7vw, 6rem) 0;
+    margin-top:0;
+    min-height: clamp(520px, 72vh, 860px);
     background:
-      linear-gradient(90deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.22) 34%,
-                            rgba(255,255,255,.08) 62%, rgba(255,255,255,0) 100%),
-      url('/assets/hero.jpg');
+      linear-gradient(90deg,
+        rgba(255,255,255,.42) 0%,
+        rgba(255,255,255,.22) 34%,
+        rgba(255,255,255,.08) 62%,
+        rgba(255,255,255,0) 100%
+      ),
+      url('/assets/hero.jpg');           /* use /assets/services-hero.jpg if you have one */
     background-size: cover;
     background-position: center right;
     background-repeat: no-repeat;
-    min-height: clamp(280px, 40vh, 380px);
-    border-bottom: 1px solid var(--line);
   }
-  .svc-hero .h1, .svc-hero p{ color:var(--hero-text-desktop); }
+  .services-hero .container{ position:relative; z-index:1; }
+  .services-hero .h1, .services-hero p{ color:var(--hero-text-desktop); }
   @media (max-width:700px){
-    .svc-hero{
+    .services-hero{
       background:
-        linear-gradient(180deg, rgba(0,0,0,.28) 0%, rgba(0,0,0,.1) 36%, rgba(255,255,255,0) 100%),
-        url('/assets/hero.jpg');
-      background-size: cover;
-      background-position: center;
+        linear-gradient(
+          180deg,
+          rgba(0,0,0,.32) 0%,
+          rgba(0,0,0,.18) 26%,
+          rgba(255,255,255,.08) 55%,
+          rgba(255,255,255,0) 100%
+        ),
+        url('/assets/hero-mobile-poster.jpg');
+      background-size:cover; background-position:center;
     }
-    .svc-hero .h1, .svc-hero p{ color:var(--hero-text-mobile); text-shadow:var(--hero-shadow-mobile); }
+    .services-hero .h1, .services-hero p{
+      color:var(--hero-text-mobile); text-shadow:var(--hero-shadow-mobile);
+    }
+    .services-hero .h1{ line-height:1.06; }
   }
-
-  /* Layout row with the intro text on the left and 3 cards in one line */
-  .svc-intro{ background:#eef3fb4d; padding: 2.4rem 0 2.8rem; }
-  .svc-intro-row{
-    display:grid; gap:26px;
-    grid-template-columns: 1fr 2fr;
-    align-items:start;
-  }
-  @media (max-width:1100px){
-    .svc-intro-row{ grid-template-columns: 1fr; }
-  }
-
-  /* service cards with gradient accents (top stripe) */
-  .svc-card{
-    position:relative; border-radius:18px; padding:20px 22px;
-    border:1px solid var(--line); background:#fff; box-shadow:0 8px 28px rgba(2,6,23,.06);
-  }
-  .svc-card::before{
-    content:""; position:absolute; left:-1px; right:-1px; top:-1px; height:6px;
-    border-radius:18px 18px 0 0; background:linear-gradient(90deg,#2e90fa,#8256ff);
-  }
-  .svc-card.g2::before{ background:linear-gradient(90deg,#12b76a,#2e90fa); }
-  .svc-card.g3::before{ background:linear-gradient(90deg,#8256ff,#f43f5e); }
-
-  .svc-card h3{ margin:.1rem 0 .35rem; font-size:1.05rem; }
-  .svc-card p{ margin:0; color:#475569 }
-
-  .svc-card .more{ display:inline-block; margin-top:.75rem; font-weight:700; }
 
   /* ===== Home: value band + square cards ===== */
   .features-wrap{ max-width: var(--maxw); margin: 0 auto; }
@@ -251,9 +238,75 @@
   .value-prop h2{ font-size: clamp(1.6rem, 3vw, 2.2rem); line-height:1.25; margin:.5rem 0 .75rem; font-weight:800; }
   .value-prop p{ color: var(--muted); max-width: 70ch; }
 
-  /* Services: callout box */
+  .flat-cards .card{
+    border-radius: 0; border-top: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  .flat-cards .card.accent-core,
+  .flat-cards .card.accent-foundation,
+  .flat-cards .card.accent-platform{
+    border-top: 1px solid var(--line) !important;
+  }
+
+  /* ===== Services page: modern cards ===== */
+  .svc .cards-flat .card{
+    border-radius:0; border-top:none; padding:22px 24px; box-shadow:0 6px 22px rgba(2,6,23,.06);
+  }
+  .svc .service-card h2{ margin:.25rem 0 .35rem; line-height:1.2; }
+  .svc .service-card p.lead{ margin:0 0 .8rem; color:var(--muted); }
+  .svc .svc-columns{ display:grid; gap:12px 28px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  @media (max-width: 960px){ .svc .svc-columns{ grid-template-columns:1fr; } }
+  .svc .stack{ margin-top:.75rem; font-size:.95rem; color:#64748b }
   .svc .callout{
-    border-radius:10px; border-left:3px solid #2e90fa; background:linear-gradient(180deg,#ffffff, #f9fbff);
+    border-radius:0; border-left:3px solid #2e90fa; background:linear-gradient(180deg,#ffffff, #f9fbff);
+  }
+
+  /* Services grid = one card per row (fits horizontal layout) */
+  .svc .grid.grid-3.cards-flat{ grid-template-columns: 1fr; gap:16px; }
+
+  /* Horizontal layout inside each Services card */
+  .svc .service-card{
+    display:grid;
+    grid-template-columns: minmax(240px, 360px) 1fr;
+    column-gap:28px;
+    align-items:start;
+    overflow:hidden;
+  }
+  .svc .service-card .svc-columns{ grid-column: 2; }
+  .svc .service-card .stack{
+    grid-column: 1 / -1;
+    margin-top:.85rem;
+    padding-top:.6rem;
+    border-top:1px solid var(--line);
+  }
+  .svc .service-card .badge{ margin-bottom:.35rem; }
+
+  @media (max-width: 960px){
+    .svc .service-card{ display:block; }
+    .svc .service-card .stack{ grid-column:auto; border-top:none; padding-top:0; }
+  }
+
+  /* ===== Simple three-tiles row (the row under Services hero) ===== */
+  .svc-belt{ background:#eef2f7; }
+  .svc-row{
+    display:grid; gap:22px;
+    grid-template-columns: minmax(280px, 520px) 1fr;
+    align-items:start;
+  }
+  .tiles-3{
+    display:grid; gap:22px;
+    grid-template-columns:repeat(3, minmax(220px, 1fr));
+  }
+  @media (max-width:1100px){
+    .tiles-3{ grid-template-columns:1fr; }
+    .svc-row{ grid-template-columns:1fr; }
+  }
+  .tile{
+    background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 18px 16px;
+    box-shadow:0 6px 22px rgba(2,6,23,.06); position:relative;
+  }
+  .tile::before{
+    content:""; position:absolute; left:0; right:0; top:0; height:4px; border-radius:16px 16px 0 0;
+    background:linear-gradient(90deg,#2e90fa,#8256ff);
   }
   </style>
 </head>
@@ -349,7 +402,7 @@
       </div>
     </section>
 
-    <!-- Home cards -->
+    <!-- Home cards: square, no colored stripes -->
     <section class="section flat-cards">
       <div class="container">
         <div class="grid grid-3">
@@ -375,11 +428,11 @@
 
   <!-- ===== Services ===== -->
   <template id="page-services">
-    <!-- Full-bleed banner (same recipe as homepage hero) -->
-    <section class="svc-hero">
+    <!-- NEW: full-bleed hero that matches the homepage -->
+    <section class="services-hero">
       <div class="container">
-        <h1 class="h1">Services</h1>
-        <p class="lead" style="max-width:860px">
+        <h1 class="h1" style="margin:.6rem 0 1rem">Services</h1>
+        <p class="lead" style="max-width:880px">
           Three tracks work together so you can move with confidence:
           <strong>Product (software)</strong>, <strong>Network (foundation)</strong>, and
           <strong>Cloud &amp; FinOps</strong>. Delivered by a small senior squad with weekly demos, docs and runbooks.
@@ -387,51 +440,60 @@
       </div>
     </section>
 
-    <!-- Intro + three cards on a single line (wraps on small screens) -->
-    <section class="svc-intro">
-      <div class="container">
-        <div class="svc-intro-row">
-          <div>
-            <h2 class="h1" style="margin:.25rem 0 .6rem">Get one step ahead of everyone else</h2>
-            <p class="lead" style="max-width:56ch">
-              Whatever solution you choose, our goal is to strengthen your organisation’s IT foundation and
-              ensure you’re always one step ahead in an ever-changing digital world.
-            </p>
-          </div>
-
-          <div class="grid grid-3" style="gap:20px">
-            <article class="svc-card g1">
-              <h3>Coding &amp; Product</h3>
-              <p>Step into the future with our flexible delivery that adapts to your business’ unique needs. Features every week, clean code and zero-drama releases.</p>
-              <a class="more" href="/services" data-nav="/services">See more</a>
-            </article>
-
-            <article class="svc-card g2">
-              <h3>Network Foundation</h3>
-              <p>Strong, observable networks that scale: segmentation, monitoring and security by design—so your apps run smoothly and safely.</p>
-              <a class="more" href="/services" data-nav="/services">See more</a>
-            </article>
-
-            <article class="svc-card g3">
-              <h3>Cloud &amp; FinOps</h3>
-              <p>Combine guardrails, automation and cost visibility. We enable fast, compliant cloud adoption—without slowing teams down.</p>
-              <a class="more" href="/services" data-nav="/services">See more</a>
-            </article>
-          </div>
+    <!-- ITM8-style belt row: intro on left, three tiles on the right -->
+    <section class="section svc-belt">
+      <div class="container svc-row">
+        <div>
+          <h2 class="h1" style="margin:0 0 .6rem">Get one step ahead<br/>of everyone else</h2>
+          <p class="lead" style="max-width:44ch">
+            Whatever solution you choose, our goal is to strengthen your organisation’s IT foundation and ensure you’re
+            always one step ahead in an ever-changing digital world.
+          </p>
         </div>
 
-        <!-- Why outsource (callout) -->
-        <div class="cards-flat" style="margin-top:2rem">
-          <article class="card callout">
-            <h3 class="h2" style="margin:.2rem 0 .4rem">Why outsource these with Kosconn?</h3>
-            <ul class="lead" style="margin:0">
-              <li><strong>Small senior squad</strong> = fewer hand-offs, faster impact.</li>
-              <li><strong>Near-shore</strong> rates and same-timezone collaboration.</li>
-              <li><strong>Measurable delivery</strong>: weekly demos, visible KPIs, docs.</li>
-              <li><strong>Ownership transfer</strong>: runbooks and training so you can run it.</li>
-            </ul>
+        <div class="tiles-3">
+          <article class="tile">
+            <h3 style="margin:.3rem 0 .35rem">Coding &amp; Product</h3>
+            <p class="lead" style="margin:0 0 .8rem; color:#475569">
+              Step into the future with our flexible delivery that adapts to your business’ unique needs.
+              Features every week, clean code and zero-drama releases.
+            </p>
+            <a href="/services" data-nav="/services">See more</a>
+          </article>
+
+          <article class="tile">
+            <h3 style="margin:.3rem 0 .35rem">Network Foundation</h3>
+            <p class="lead" style="margin:0 0 .8rem; color:#475569">
+              Strong, observable networks that scale: segmentation, monitoring and security by design—so your apps
+              run smoothly and safely.
+            </p>
+            <a href="/services" data-nav="/services">See more</a>
+          </article>
+
+          <article class="tile">
+            <h3 style="margin:.3rem 0 .35rem">Cloud &amp; FinOps</h3>
+            <p class="lead" style="margin:0 0 .8rem; color:#475569">
+              Combine guardrails, automation and cost visibility. We enable fast, compliant cloud adoption—without
+              slowing teams down.
+            </p>
+            <a href="/services" data-nav="/services">See more</a>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- Why outsource (callout) -->
+    <section class="section">
+      <div class="container">
+        <article class="card" style="border-left:3px solid #2e90fa;">
+          <h3 class="h2" style="margin:.2rem 0 .6rem">Why outsource these with Kosconn?</h3>
+          <ul class="lead" style="margin:0; padding-left:1.1rem">
+            <li><strong>Small senior squad</strong> = fewer hand-offs, faster impact.</li>
+            <li><strong>Near-shore</strong> rates and same-timezone collaboration.</li>
+            <li><strong>Measurable delivery</strong>: weekly demos, visible KPIs, docs.</li>
+            <li><strong>Ownership transfer</strong>: runbooks and training so you can run it.</li>
+          </ul>
+        </article>
       </div>
     </section>
   </template>
@@ -630,13 +692,16 @@
       app.innerHTML = tpl ? tpl.innerHTML : '<h1>Not found</h1>';
       document.title = titles[id] || 'Kosconn';
 
+      // Mark home for header styling
       document.body.classList.toggle('is-home', id === 'page-home');
 
+      // Highlight current nav
       document.querySelectorAll('.nav-links a').forEach(a=>{
         const u = new URL(a.href, location.origin);
         a.classList.toggle('active', routes[u.pathname] === id);
       });
 
+      // close mobile menu on route change
       closeMenu();
 
       window.scrollTo(0,0);
@@ -671,7 +736,9 @@
       toggleBtn.addEventListener('click', ()=>{
         if (navLinks.classList.contains('open')) closeMenu(); else openMenu();
       });
+      // Close on ESC
       window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeMenu(); });
+      // Close when clicking a nav link
       navLinks.addEventListener('click', (e)=>{ if (e.target.tagName==='A') closeMenu(); });
     }
 
