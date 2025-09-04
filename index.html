@@ -52,7 +52,7 @@
   .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1rem;border-radius:999px;font-weight:700;border:1px solid var(--line);background:#fff}
   .btn.primary{background:#0b1220;color:#fff;border-color:transparent}
 
-  /* ===== Header ===== */
+  /* ===== Header (desktop) ===== */
   header{
     position:fixed; top:0; left:0; right:0; z-index:50;
     background:rgba(255,255,255,.9);
@@ -67,7 +67,7 @@
   .nav-links a.active,.nav-links a:hover{color:#2e90fa}
   .nav-links a.btn.primary{ color:#fff !important; }
 
-  /* ===== Mobile nav ===== */
+  /* ===== Mobile nav (light sheet, black text) ===== */
   .nav-toggle{
     display:none; margin-left:auto; width:40px; height:40px; border:1px solid var(--line);
     border-radius:10px; background:#fff; align-items:center; justify-content:center;
@@ -125,19 +125,15 @@
   .card.accent-foundation{ border-top:4px solid #2e90fa; }
   .card.accent-platform{ border-top:4px solid #8256ff; }
 
-  /* ===== Hero (desktop image; mobile video) ===== */
+  /* ===== Home hero (desktop image; mobile video) ===== */
   .hero{
-    position:relative;
-    overflow:hidden;
-    padding: clamp(3rem, 7vw, 6rem) 0;
-    margin-top:0;
+    position:relative; overflow:hidden;
+    padding: clamp(3rem, 7vw, 6rem) 0; margin-top:0;
     background:
       linear-gradient(90deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.22) 34%,
                             rgba(255,255,255,.08) 62%, rgba(255,255,255,0) 100%),
       url('/assets/hero.jpg');
-    background-size: cover;
-    background-position: center right;
-    background-repeat: no-repeat;
+    background-size: cover; background-position: center right; background-repeat: no-repeat;
     min-height: clamp(520px, 72vh, 860px);
   }
   .hero .container{ position: relative; z-index: 2; }
@@ -154,62 +150,45 @@
     .hero-video{ display:block; filter:brightness(1.08) contrast(1.04) saturate(1.05); }
     .hero::after{
       content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
-      background: linear-gradient(
-        180deg,
-        rgba(0,0,0,.32) 0%,
-        rgba(0,0,0,.18) 26%,
-        rgba(255,255,255,.08) 55%,
-        rgba(255,255,255,0) 100%
-      );
+      background: linear-gradient(180deg, rgba(0,0,0,.32) 0%, rgba(0,0,0,.18) 26%, rgba(255,255,255,.08) 55%, rgba(255,255,255,0) 100%);
     }
     .hero .h1, .hero p{ color:var(--hero-text-mobile); text-shadow:var(--hero-shadow-mobile); }
     .hero .h1{ line-height:1.06 }
     .badge.foundation{ background:rgba(255,255,255,.85); color:#1b74e4 }
   }
 
-  /* ===== Services hero (exactly like home hero, full-bleed) ===== */
+  /* ===== Services hero (full-bleed, same style as home hero) ===== */
   .services-hero{
     position:relative;
-    left:50%; right:50%;
-    margin-left:-50vw; margin-right:-50vw; width:100vw;
+    left:50%; right:50%; margin-left:-50vw; margin-right:-50vw; width:100vw;
     overflow:hidden;
-    padding: clamp(3rem, 7vw, 6rem) 0;
-    margin-top:0;
+    padding: clamp(3rem, 7vw, 6rem) 0; margin-top:0;
     min-height: clamp(520px, 72vh, 860px);
     background:
       linear-gradient(90deg,
         rgba(255,255,255,.42) 0%,
         rgba(255,255,255,.22) 34%,
         rgba(255,255,255,.08) 62%,
-        rgba(255,255,255,0) 100%
-      ),
-      url('/assets/services-hero.jpg');           /* use /assets/services-hero.jpg if you have one */
-    background-size: cover;
-    background-position: center right;
-    background-repeat: no-repeat;
+        rgba(255,255,255,0) 100%),
+      url('/assets/services-hero.jpg');  /* <— your image */
+    background-size: cover; background-position: center right; background-repeat: no-repeat;
   }
   .services-hero .container{ position:relative; z-index:1; }
+  .services-hero .hero-copy{ max-width:820px; }
   .services-hero .h1, .services-hero p{ color:var(--hero-text-desktop); }
+
   @media (max-width:700px){
     .services-hero{
       background:
-        linear-gradient(
-          180deg,
-          rgba(0,0,0,.32) 0%,
-          rgba(0,0,0,.18) 26%,
-          rgba(255,255,255,.08) 55%,
-          rgba(255,255,255,0) 100%
-        ),
+        linear-gradient(180deg, rgba(0,0,0,.32) 0%, rgba(0,0,0,.18) 26%, rgba(255,255,255,.08) 55%, rgba(255,255,255,0) 100%),
         url('/assets/hero-mobile-poster.jpg');
       background-size:cover; background-position:center;
     }
-    .services-hero .h1, .services-hero p{
-      color:var(--hero-text-mobile); text-shadow:var(--hero-shadow-mobile);
-    }
+    .services-hero .h1, .services-hero p{ color:var(--hero-text-mobile); text-shadow:var(--hero-shadow-mobile); }
     .services-hero .h1{ line-height:1.06; }
   }
 
-  /* ===== Home: value band + square cards ===== */
+  /* ===== ITM8-style band + cards ===== */
   .features-wrap{ max-width: var(--maxw); margin: 0 auto; }
   .section.compact{ padding: 2rem 0; }
   .grid-3{ gap: 1.25rem; }
@@ -220,72 +199,8 @@
     background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35);
     backdrop-filter: blur(10px) saturate(120%); box-shadow: 0 10px 30px rgba(2,6,23,.15);
   }
-  .kpis.modern{
-    display: grid; gap: 18px 28px; grid-template-columns: repeat(2, minmax(0,1fr));
-    margin: 0; padding: 0; list-style: none;
-  }
-  @media (max-width: 900px){ .kpis.modern{ grid-template-columns: 1fr; } }
-  .kpi2{ display:grid; grid-template-columns:14px 1fr; column-gap:12px; align-items:start; }
-  .kpi2 .dot{ width:10px; height:10px; border-radius:999px; margin-top:.55rem; box-shadow:0 0 0 3px rgba(255,255,255,.35), 0 6px 18px rgba(2,6,23,.18); }
-  .dot.blue{   background:linear-gradient(135deg,#2e90fa,#8256ff); }
-  .dot.green{  background:linear-gradient(135deg,#22c55e,#12b76a); }
-  .dot.violet{ background:linear-gradient(135deg,#7c3aed,#8256ff); }
-  .dot.pink{   background:linear-gradient(135deg,#f43f5e,#fb7185); }
-  .kpi2-title{ margin:0; font-size:1.05rem; line-height:1.35; font-weight:900; }
-  .kpi2-desc{  margin:.25rem 0 0; color:#475569; line-height:1.55; }
-  .kpi2-sub{   margin:.35rem 0 0 .85rem; padding:0 0 0 .6rem; color:#64748b; }
-  .kpi2-sub li{ margin:.15rem 0; }
-  .value-prop h2{ font-size: clamp(1.6rem, 3vw, 2.2rem); line-height:1.25; margin:.5rem 0 .75rem; font-weight:800; }
-  .value-prop p{ color: var(--muted); max-width: 70ch; }
 
-  .flat-cards .card{
-    border-radius: 0; border-top: 1px solid var(--line); box-shadow: var(--shadow);
-  }
-  .flat-cards .card.accent-core,
-  .flat-cards .card.accent-foundation,
-  .flat-cards .card.accent-platform{
-    border-top: 1px solid var(--line) !important;
-  }
-
-  /* ===== Services page: modern cards ===== */
-  .svc .cards-flat .card{
-    border-radius:0; border-top:none; padding:22px 24px; box-shadow:0 6px 22px rgba(2,6,23,.06);
-  }
-  .svc .service-card h2{ margin:.25rem 0 .35rem; line-height:1.2; }
-  .svc .service-card p.lead{ margin:0 0 .8rem; color:var(--muted); }
-  .svc .svc-columns{ display:grid; gap:12px 28px; grid-template-columns:repeat(2,minmax(0,1fr)); }
-  @media (max-width: 960px){ .svc .svc-columns{ grid-template-columns:1fr; } }
-  .svc .stack{ margin-top:.75rem; font-size:.95rem; color:#64748b }
-  .svc .callout{
-    border-radius:0; border-left:3px solid #2e90fa; background:linear-gradient(180deg,#ffffff, #f9fbff);
-  }
-
-  /* Services grid = one card per row (fits horizontal layout) */
-  .svc .grid.grid-3.cards-flat{ grid-template-columns: 1fr; gap:16px; }
-
-  /* Horizontal layout inside each Services card */
-  .svc .service-card{
-    display:grid;
-    grid-template-columns: minmax(240px, 360px) 1fr;
-    column-gap:28px;
-    align-items:start;
-    overflow:hidden;
-  }
-  .svc .service-card .svc-columns{ grid-column: 2; }
-  .svc .service-card .stack{
-    grid-column: 1 / -1;
-    margin-top:.85rem;
-    padding-top:.6rem;
-    border-top:1px solid var(--line);
-  }
-  .svc .service-card .badge{ margin-bottom:.35rem; }
-
-  @media (max-width: 960px){
-    .svc .service-card{ display:block; }
-    .svc .service-card .stack{ grid-column:auto; border-top:none; padding-top:0; }
-  }
-
-  /* ===== Simple three-tiles row (the row under Services hero) ===== */
+  /* ===== Services: row with intro + three tiles ===== */
   .svc-belt{ background:#eef2f7; }
   .svc-row{
     display:grid; gap:22px;
@@ -308,6 +223,21 @@
     content:""; position:absolute; left:0; right:0; top:0; height:4px; border-radius:16px 16px 0 0;
     background:linear-gradient(90deg,#2e90fa,#8256ff);
   }
+
+  /* Legacy services card styles (kept if you reuse elsewhere) */
+  .svc .cards-flat .card{ border-radius:0; border-top:none; padding:22px 24px; box-shadow:0 6px 22px rgba(2,6,23,.06); }
+  .svc .service-card h2{ margin:.25rem 0 .35rem; line-height:1.2; }
+  .svc .service-card p.lead{ margin:0 0 .8rem; color:var(--muted); }
+  .svc .svc-columns{ display:grid; gap:12px 28px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  @media (max-width: 960px){ .svc .svc-columns{ grid-template-columns:1fr; } }
+  .svc .stack{ margin-top:.75rem; font-size:.95rem; color:#64748b }
+  .svc .callout{ border-radius:0; border-left:3px solid #2e90fa; background:linear-gradient(180deg,#ffffff, #f9fbff); }
+  .svc .grid.grid-3.cards-flat{ grid-template-columns: 1fr; gap:16px; }
+  .svc .service-card{ display:grid; grid-template-columns: minmax(240px, 360px) 1fr; column-gap:28px; align-items:start; overflow:hidden; }
+  .svc .service-card .svc-columns{ grid-column: 2; }
+  .svc .service-card .stack{ grid-column: 1 / -1; margin-top:.85rem; padding-top:.6rem; border-top:1px solid var(--line); }
+  .svc .service-card .badge{ margin-bottom:.35rem; }
+  @media (max-width: 960px){ .svc .service-card{ display:block; } .svc .service-card .stack{ grid-column:auto; border-top:none; padding-top:0; } }
   </style>
 </head>
 <body>
@@ -365,13 +295,7 @@
   <template id="page-home">
     <section class="hero">
       <!-- Mobile-only background video -->
-      <video class="hero-video"
-             autoplay
-             muted
-             playsinline
-             loop
-             preload="metadata"
-             poster="/assets/hero-mobile-poster.jpg">
+      <video class="hero-video" autoplay muted playsinline loop preload="metadata" poster="/assets/hero-mobile-poster.jpg">
         <source src="/assets/hero-mobile.mp4" type="video/mp4" />
         <source src="/assets/hero-mobile.webm" type="video/webm" />
       </video>
@@ -428,15 +352,20 @@
 
   <!-- ===== Services ===== -->
   <template id="page-services">
-    <!-- NEW: full-bleed hero that matches the homepage -->
+    <!-- Full-bleed hero that matches the homepage -->
     <section class="services-hero">
       <div class="container">
-        <h1 class="h1" style="margin:.6rem 0 1rem">Services</h1>
-        <p class="lead" style="max-width:880px">
-          Three tracks work together so you can move with confidence:
-          <strong>Product (software)</strong>, <strong>Network (foundation)</strong>, and
-          <strong>Cloud &amp; FinOps</strong>. Delivered by a small senior squad with weekly demos, docs and runbooks.
-        </p>
+        <div class="hero-copy">
+          <span class="badge foundation">Our services</span>
+          <h1 class="h1" style="margin:.6rem 0 1rem">
+            Move faster with <span class="text-gradient">senior near-shore squads</span>.
+          </h1>
+          <p class="lead" style="max-width:880px">
+            Three tracks work together so you can move with confidence:
+            <strong>Product (software)</strong>, <strong>Network (foundation)</strong>, and
+            <strong>Cloud &amp; FinOps</strong>. Delivered by a small senior squad with weekly demos, docs and runbooks.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -470,14 +399,14 @@
             <a href="/services" data-nav="/services">See more</a>
           </article>
 
-          <article class="tile">
-            <h3 style="margin:.3rem 0 .35rem">Cloud &amp; FinOps</h3>
-            <p class="lead" style="margin:0 0 .8rem; color:#475569">
-              Combine guardrails, automation and cost visibility. We enable fast, compliant cloud adoption—without
-              slowing teams down.
-            </p>
-            <a href="/services" data-nav="/services">See more</a>
-          </article>
+        <article class="tile">
+          <h3 style="margin:.3rem 0 .35rem">Cloud &amp; FinOps</h3>
+          <p class="lead" style="margin:0 0 .8rem; color:#475569">
+            Combine guardrails, automation and cost visibility. We enable fast, compliant cloud adoption—without
+            slowing teams down.
+          </p>
+          <a href="/services" data-nav="/services">See more</a>
+        </article>
         </div>
       </div>
     </section>
